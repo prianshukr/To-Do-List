@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="switch">
+    <label>
+      <input type="checkbox" id="theme-toggle" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="container">
+    <h1>📝 To-Do List</h1>
+
+    <div id="quote-box">Loading motivational quote...</div>
+
+    <div class="input-group">
+      <input type="text" id="task-input" placeholder="Add a new task..." />
+      <input type="date" id="due-date" />
+      <select id="priority">
+        <option value="Low">Low</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="High">High</option>
+      </select>
+      <select id="category">
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+      <button onclick="addTask()">Add</button>
+    </div>
+
+    <div class="filters">
+      <select id="filter-category" onchange="renderTasks()">
+        <option value="All">All Categories</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+      <select id="sort-priority" onchange="renderTasks()">
+        <option value="None">Sort by</option>
+        <option value="High">Priority</option>
+      </select>
+    </div>
+
+    <progress id="progress-bar" max="100" value="0"></progress>
+
+    <ul id="task-list"></ul>
+
+    <div class="analytics">
+      <div>Total: <span id="total-tasks">0</span></div>
+      <div>Done: <span id="completed-tasks">0</span></div>
+      <div>Pending: <span id="pending-tasks">0</span></div>
+    </div>
+
+    <div class="pomodoro">
+      <h2>🍅 Pomodoro Timer</h2>
+      <div class="timer-settings">
+        <label>Work (min): <input type="number" id="work-time" value="25" min="1" /></label>
+        <label>Break (min): <input type="number" id="break-time" value="5" min="1" /></label>
+      </div>
+      <div id="timer">25:00</div>
+      <button onclick="startPomodoro()">Start</button>
+      <button onclick="resetPomodoro()">Reset</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
